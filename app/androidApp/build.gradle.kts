@@ -243,7 +243,7 @@ android {
         getByName("debug") {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            manifestPlaceholders["appProvider"] = "com.dot.gallery.debug.media_provider"
+            manifestPlaceholders["appProvider"] = "com.facemate.app.debug.media_provider"
             buildConfigField("Boolean", "ALLOW_ALL_FILES_ACCESS", "$allowAllFilesAccess")
             buildConfigField("Boolean", "OFFLINE_MODE", "$isOffline")
             buildConfigField("Boolean", "MAPS_ENABLED", "$includeMaps")
@@ -266,7 +266,7 @@ android {
         }
         getByName("release") {
             manifestPlaceholders += mapOf(
-                "appProvider" to "com.dot.gallery.media_provider"
+                "appProvider" to "com.facemate.app.media_provider"
             )
             isMinifyEnabled = true
             isShrinkResources = true
@@ -297,7 +297,7 @@ android {
             isShrinkResources = false
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
-            manifestPlaceholders["appProvider"] = "com.dot.staging.debug.media_provider"
+            manifestPlaceholders["appProvider"] = "com.facemate.app.staging.media_provider"
             buildConfigField(
                 "String",
                 "CONTENT_AUTHORITY",
@@ -326,7 +326,7 @@ android {
             matchingFallbacks += "release"
             applicationIdSuffix = ".gplay"
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appProvider"] = "com.dot.gallery.gplay.media_provider"
+            manifestPlaceholders["appProvider"] = "com.facemate.app.gplay.media_provider"
             buildConfigField("Boolean", "ALLOW_ALL_FILES_ACCESS", "false")
             buildConfigField("Boolean", "OFFLINE_MODE", "$isOffline")
             buildConfigField("Boolean", "MAPS_ENABLED", "$includeMaps")
