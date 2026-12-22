@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Manifest/widget/XML-referenced strings. UI strings live in commonMain/composeResources. -->
 <resources>
+    <!-- FaceMate branding change; gallery resource keys remain stable. -->
     <string name="app_name">FaceMate</string>
     <string name="app_name_gallery">Gallery</string>
     <string name="location_cd">Media Location</string>
