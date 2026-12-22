@@ -16,7 +16,6 @@
         <exclude domain="database" path="internal_db.undecryptable" />
         <exclude domain="sharedpref" path="encrypted_db_prefs.xml" />
         <!-- Owner face templates are encrypted with a device-bound Keystore key and must never be backed up. -->
-        <exclude domain="sharedpref" path="facemate_owner_profile.xml" />
         <exclude domain="file" path="datastore/encrypted_settings.pb" />
         <!-- Vault EncryptedFile keyset: a restored copy also fails to encrypt, so no new vault could be created. -->
         <exclude domain="sharedpref" path="__androidx_security_crypto_encrypted_file_pref__.xml" />
@@ -34,5 +33,6 @@
         <exclude domain="sharedpref" path="encrypted_db_prefs.xml" />
         <exclude domain="file" path="datastore/encrypted_settings.pb" />
         <exclude domain="sharedpref" path="__androidx_security_crypto_encrypted_file_pref__.xml" />
+        <exclude domain="sharedpref" path="facemate_owner_profile.xml" />
     </device-transfer>
 </data-extraction-rules>
