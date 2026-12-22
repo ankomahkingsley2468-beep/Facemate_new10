@@ -8,6 +8,14 @@ package com.dot.gallery.app.presentation.settings.subsettings
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -53,7 +61,8 @@ fun SettingsSecurityScreen() {
         }
     }
 
-    SettingsSecurityContent(
+    Box(modifier = Modifier.fillMaxSize()) {
+        SettingsSecurityContent(
         state = SettingsSecurityState(
             advancedProtection = advancedProtection,
             encryptionState = encryptionState,
@@ -71,7 +80,14 @@ fun SettingsSecurityScreen() {
         ),
         searchRoute = Screen.SettingsSecurityScreen(),
         searchSink = SettingsSearchRegistry::register,
-    )
+        )
+        Button(
+            onClick = { eventHandler.navigate(Screen.FaceMateOwnerScreen()) },
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp),
+        ) {
+            Text("FaceMate owner greeting")
+        }
+    }
 }
 
 /** Count and total size of the private folder, refreshed as the SAF scan progresses. */
