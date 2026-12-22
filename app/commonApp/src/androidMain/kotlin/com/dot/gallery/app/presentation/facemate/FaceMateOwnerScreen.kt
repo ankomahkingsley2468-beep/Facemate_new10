@@ -176,6 +176,7 @@ fun FaceMateOwnerScreen() {
             onClick = {
                 vault.clear()
                 hasProfile = false
+                greetingEnabled = false
                 ownerName = ""
                 message = "Owner profile deleted from this device."
             },
