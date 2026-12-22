@@ -55,3 +55,15 @@ FaceMate adds an optional, owner-controlled welcome experience to the gallery:
 - Keep changes small and reviewable; do not replace ReFra wholesale.
 - Never add signing keys, passwords, personal photos, face templates, or private tokens to the repository.
 - A successful source edit is not the same as a successful build. Report test/build results only after they have actually run.
+
+## FaceMate implementation status
+
+- The development branch is `facemate/initial-setup`; the default `main` branch has not been changed.
+- Android application ID: `com.facemate.app`. The existing `com.dot.gallery` Kotlin namespaces are intentionally retained so internal ReFra source references and generated resources continue to resolve.
+- Android and Compose application labels are now `FaceMate`; APK output naming uses the FaceMate brand.
+- Media-provider authorities now use the FaceMate application ID namespace.
+- A dedicated `.github/workflows/facemate-ci.yml` workflow builds a universal debug APK with the ML models bundled and runs the common Android host tests. It does not create a release, upload to Google Play, or require release signing secrets.
+- The original `stable.yml` workflow is not to be dispatched during FaceMate development because it contains release and Google Play publishing steps.
+- The first CI attempt exposed an obsolete Android SDK package request (`tools`) in the new workflow. The workflow was corrected to request `platform-tools`; a new run must confirm that the correction works.
+- No FaceMate owner enrollment, camera capture, encrypted owner-profile lifecycle, or owner-only greeting has been implemented yet. Existing ReFra People grouping is not a substitute for that feature. These are required implementation stages, not completed functionality.
+- No APK has yet been built or verified. Do not describe the project as complete until the owner feature, regression tests, successful CI build, and APK inspection are finished.
