@@ -123,6 +123,7 @@ import com.dot.gallery.feature.settings.ui.IntelligenceFeature
 import com.dot.gallery.app.presentation.settings.subsettings.SettingsCloudIndexingScreen
 import com.dot.gallery.app.presentation.settings.subsettings.SettingsHandoverScreen
 import com.dot.gallery.app.presentation.settings.subsettings.SettingsSecurityScreen
+import com.dot.gallery.app.presentation.facemate.FaceMateOwnerScreen
 import com.dot.gallery.app.presentation.settings.subsettings.SettingsBackupExportScreen
 import com.dot.gallery.app.presentation.settings.subsettings.SettingsBackupImportScreen
 import com.dot.gallery.app.presentation.settings.subsettings.SettingsSmartFeaturesScreen
@@ -1501,6 +1502,9 @@ fun NavigationComp(
             }
             composable(Screen.SettingsSecurityScreen()) {
                 SettingsSecurityScreen()
+            }
+            composable(Screen.FaceMateOwnerScreen()) {
+                FaceMateOwnerScreen()
             }
             composable(Screen.SettingsBackupScreen()) {
                 com.dot.gallery.app.presentation.settings.subsettings.SettingsBackupHubScreen(
