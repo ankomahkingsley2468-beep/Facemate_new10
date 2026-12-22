@@ -138,6 +138,7 @@ sealed class Screen(val route: String) {
     data object SettingsNavigationScreen : Screen("settings_navigation_screen")
     data object SettingsSearchScreen : Screen("settings_search_screen")
     data object SettingsSecurityScreen : Screen("settings_security_screen")
+    data object FaceMateOwnerScreen : Screen("facemate_owner_screen")
     data object SettingsBackupScreen : Screen("settings_backup_screen")
     data object DeveloperScreen : Screen("developer_screen")
     data object SessionLogsScreen : Screen("session_logs_screen")
