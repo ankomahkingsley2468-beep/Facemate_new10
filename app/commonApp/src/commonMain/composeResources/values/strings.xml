@@ -1,4 +1,5 @@
 <resources>
+    <!-- FaceMate branding change; gallery resource keys remain stable. -->
     <string name="app_name">FaceMate</string>
     <string name="default_image_editor_builtin">Built-in editor</string>
     <string name="default_image_editor_studio">ReFra editor (preview)</string>
