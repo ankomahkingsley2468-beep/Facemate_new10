@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,7 +56,8 @@ fun FaceMateOwnerScreen() {
     val vault = remember(context) { OwnerProfileVault(context.applicationContext) }
     var ownerName by remember { mutableStateOf(vault.read()?.name.orEmpty()) }
     var hasProfile by remember { mutableStateOf(vault.read() != null) }
-    var message by remember { mutableStateOf("Owner greeting is off until you enrol and enable it.") }
+    var greetingEnabled by remember { mutableStateOf(vault.isEnabled()) }
+    var message by remember { mutableStateOf("Owner checks are off. Enrol yourself, then enable manual checks.") }
     var busy by remember { mutableStateOf(false) }
 
     val capture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
@@ -139,8 +141,8 @@ fun FaceMateOwnerScreen() {
     ) {
         Text("FaceMate owner greeting", style = MaterialTheme.typography.headlineSmall)
         Text(
-            "Optional and on-device. Enrol only yourself or someone who has clearly agreed. " +
-                "The camera opens visibly only when you tap a button. This feature is not a security lock.",
+            "Optional and on-device. Enrol only yourself. The camera opens visibly only when you tap a button. " +
+                "Owner checks are manual in this version; this feature is not a security lock.",
             style = MaterialTheme.typography.bodyMedium
         )
         OutlinedTextField(
@@ -153,7 +155,21 @@ fun FaceMateOwnerScreen() {
         Button(onClick = { capture.launch(null) }, enabled = !busy && ownerName.isNotBlank()) {
             Text(if (hasProfile) "Replace owner profile" else "Enrol owner with camera")
         }
-        Button(onClick = { verify.launch(null) }, enabled = !busy && hasProfile) {
+        androidx.compose.foundation.layout.Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Switch(
+                checked = greetingEnabled,
+                onCheckedChange = {
+                    greetingEnabled = it
+                    vault.setEnabled(it)
+                    message = if (it) "Manual owner checks enabled." else "Manual owner checks disabled."
+                },
+                enabled = !busy && hasProfile
+            )
+            Text("Enable manual owner greeting checks")
+        }
+        Button(onClick = { verify.launch(null) }, enabled = !busy && hasProfile && greetingEnabled) {
             Text("Check owner and preview greeting")
         }
         Button(
@@ -215,6 +231,12 @@ private class OwnerProfileVault(context: Context) {
         check(preferences.edit().putString("encrypted_profile", Base64.encodeToString(packed, Base64.NO_WRAP)).commit()) {
             "Could not save the encrypted owner profile."
         }
+    }
+
+    fun isEnabled(): Boolean = preferences.getBoolean("greeting_enabled", false)
+
+    fun setEnabled(enabled: Boolean) {
+        preferences.edit().putBoolean("greeting_enabled", enabled).apply()
     }
 
     fun clear() {
