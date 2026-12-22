@@ -116,6 +116,22 @@ class FaceGeometryTest {
     }
 
     @Test
+    fun normalizedFaceEmbeddingsCompareByCosineSimilarity() {
+        val owner = FaceHelper.l2Normalize(floatArrayOf(3f, 4f, 0f))
+        val same = FaceHelper.l2Normalize(floatArrayOf(6f, 8f, 0f))
+        val orthogonal = FaceHelper.l2Normalize(floatArrayOf(0f, 0f, 5f))
+        assertEquals(1f, FaceHelper.cosine(owner, same), 1e-5f)
+        assertEquals(0f, FaceHelper.cosine(owner, orthogonal), 1e-5f)
+        assertEquals(-1f, FaceHelper.cosine(owner, floatArrayOf(1f, 2f)), 1e-5f)
+    }
+
+    @Test
+    fun zeroVectorNormalizationRemainsFinite() {
+        val normalized = FaceHelper.l2Normalize(floatArrayOf(0f, 0f, 0f))
+        assertArrayEquals(floatArrayOf(0f, 0f, 0f), normalized, 0f)
+    }
+
+    @Test
     fun fitScalesTheLongestSideToTheInput() {
         assertEquals(YuNetDecoder.Fit(0.5f, 64, 32), YuNetDecoder.fit(128, 64, 64))
         assertEquals(YuNetDecoder.Fit(2f, 640, 480), YuNetDecoder.fit(320, 240, 640))
