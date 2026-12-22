@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: facemate-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: facemate-ci-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   android-debug:
