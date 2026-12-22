@@ -186,6 +186,7 @@ android {
     ndkVersion = pinnedNdkVersion
 
     defaultConfig {
+        // FaceMate fork identity; keep the ReFra source namespaces intact for compatibility.
         applicationId = "com.facemate.app"
         minSdk = 29
         targetSdk = 37
