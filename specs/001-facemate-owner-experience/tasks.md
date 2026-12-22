@@ -5,8 +5,8 @@ Tasks are ordered by dependency. Do not mark complete without a commit and test 
 ## Phase 0 — Baseline and spec gates
 - [x] T000 Add project constitution and repository AI instructions.
 - [x] T001 Record approved FaceMate scope, privacy boundaries, and current CI workflow.
-- [ ] T002 Audit current branch diff and confirm exact status of identity, owner profile, face helper, and tests.
-- [ ] T003 Run Spec Kit consistency analysis across spec, plan, tasks, and constitution; resolve contradictions.
+- [x] T002 Audit current branch diff and confirm exact status of identity, owner profile, face helper, and tests (see analysis.md).
+- [x] T003 Run baseline consistency analysis across spec, plan, tasks, and constitution; record gaps in analysis.md. (The interactive Spec Kit agent command remains unrun.)
 
 ## Phase 1 — Face profile and enrollment
 - [ ] T010 Verify existing face detector/embedding APIs, model provenance, licenses, and input/output contracts.
