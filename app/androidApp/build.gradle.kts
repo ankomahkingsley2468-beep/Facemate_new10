@@ -186,7 +186,7 @@ android {
     ndkVersion = pinnedNdkVersion
 
     defaultConfig {
-        applicationId = "com.dot.gallery"
+        applicationId = "com.facemate.app"
         minSdk = 29
         targetSdk = 37
         versionCode = 60009
@@ -197,7 +197,7 @@ android {
             useSupportLibrary = true
         }
         val offlinePrefix = if (isOffline) "-offline" else ""
-        base.archivesName.set("ReFra-${versionName}-$versionCode$offlinePrefix")
+        base.archivesName.set("FaceMate-${versionName}-$versionCode$offlinePrefix")
         val cartoBasemapKey = if (includeMaps) {
             providers.environmentVariable("CARTO_BASEMAP_KEY").orNull
                 ?.takeIf(String::isNotBlank)
