@@ -1,0 +1,8 @@
+{
+  "feature_directory": "specs/001-facemate-owner-experience",
+  "project": "FaceMate",
+  "branch": "facemate/initial-setup",
+  "package_id": "com.facemate.app",
+  "workflow": "constitution-specify-clarify-plan-checklist-tasks-analyze-implement-converge",
+  "notes": "Adopted into an existing ReFra Android repository. Preserve upstream gallery functionality and Apache-2.0 notices."
+}
